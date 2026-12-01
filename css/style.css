@@ -30,13 +30,13 @@ body {
 }
 
 a {
-    color: #32465A;
+    color: #2f6fb5;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 a:hover {
-    color: #49677a;
+    color: #1f8f84;
 }
 
 img {
@@ -75,15 +75,28 @@ h1 {
 h2 {
     font-size: clamp(2rem, 4vw, 3rem);
     text-align: center;
+    color: #1e3a5f;
+}
+
+/* BioRender-like legend bar under section titles */
+h2::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin: 14px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6fa8dc 0 33%, #5cc8b8 33% 66%, #b49be0 66%);
 }
 
 h3 {
     font-size: 1.25rem;
+    color: #1e3a5f;
 }
 
 p {
     margin: 0 0 16px;
-    color: #7c8fad;
+    color: #5b6b82;
 }
 
 /* =========================
@@ -114,7 +127,7 @@ nav .container {
     font-weight: 800;
     font-size: 1.3rem;
     letter-spacing: 1px;
-    color: #32465A;
+    color: #1e3a5f;
 }
 
 .nav-links {
@@ -127,11 +140,11 @@ nav .container {
 
 .nav-links a {
     font-weight: 600;
-    color: #32465A;
+    color: #1e3a5f;
 }
 
 .nav-links a:hover {
-    color: #49677a;
+    color: #2f6fb5;
 }
 
 /* =========================
@@ -143,8 +156,16 @@ nav .container {
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #32465A, #4a5f72);
-    color: white;
+    /* pastel "cells" (nucleus / cytoplasm / membrane) on a dotted canvas */
+    background-color: #f3f8fc;
+    background-image:
+        radial-gradient(circle at 12% 24%, #b9a6e6 0 24px, #efe9fb 25px 90px, #c9baf0 91px 95px, transparent 96px),
+        radial-gradient(circle at 88% 76%, #7fd3c6 0 32px, #e4f6f2 33px 120px, #9edfd4 121px 126px, transparent 127px),
+        radial-gradient(circle at 84% 20%, #f4a7a0 0 14px, #fdeceb 15px 50px, #f7c3bd 51px 54px, transparent 55px),
+        radial-gradient(circle at 16% 82%, #8fb9e8 0 18px, #e6f0fb 19px 64px, #b3d0f1 65px 68px, transparent 69px),
+        radial-gradient(#d3e2ef 1.2px, transparent 1.6px);
+    background-size: auto, auto, auto, auto, 24px 24px;
+    color: #1e3a5f;
     padding-top: 70px;
 }
 
@@ -158,22 +179,30 @@ nav .container {
     margin-top: 30px;
     padding: 12px 28px;
     border-radius: 999px;
-    background: white;
-    color: #32465A;
+    background: #2f6fb5;
+    border: 2px solid #2f6fb5;
+    color: white;
     font-weight: 600;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cta-button:hover {
+    color: white;
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 25px rgba(47, 111, 181, 0.25);
+}
+
+.cta-button + .cta-button,
+.cta-button + .cta-button:hover {
+    background: white;
+    color: #2f6fb5;
 }
 
 /* =========================
    About
 ========================= */
 .about {
-    background: #f0f4f8;
+    background: #f3f8fc;
 }
 
 .about-content {
@@ -193,13 +222,18 @@ nav .container {
 }
 
 .skill-tag {
-    background: #32465A;
-    color: white;
+    background: #e6f0fb;
+    border: 1.5px solid #8fb9e8;
+    color: #1e3a5f;
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 500;
 }
+
+.skill-tag:nth-child(4n+2) { background: #e4f6f2; border-color: #7fd3c6; }
+.skill-tag:nth-child(4n+3) { background: #efe9fb; border-color: #b9a6e6; }
+.skill-tag:nth-child(4n+4) { background: #fdeceb; border-color: #f4a7a0; }
 
 /* =========================
    Projects
@@ -213,15 +247,16 @@ nav .container {
 
 .project-card {
     background: white;
-    border-radius: 14px;
+    border: 1.5px solid #dde8f2;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.06);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .project-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 16px 36px rgba(30, 58, 95, 0.12);
 }
 
 .project-image {
@@ -229,10 +264,15 @@ nav .container {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #32465A, #49677a);
-    color: white;
+    background: linear-gradient(135deg, #e6f0fb, #d3e5f7);
+    border-bottom: 1.5px solid #dde8f2;
+    color: #1e3a5f;
     font-size: 3rem;
 }
+
+.project-card:nth-child(4n+2) .project-image { background: linear-gradient(135deg, #e4f6f2, #cbede6); }
+.project-card:nth-child(4n+3) .project-image { background: linear-gradient(135deg, #efe9fb, #ddd2f5); }
+.project-card:nth-child(4n+4) .project-image { background: linear-gradient(135deg, #fdeceb, #f9d6d2); }
 
 .project-content {
     padding: 25px;
@@ -247,20 +287,24 @@ nav .container {
     display: inline-block;
     margin-top: 10px;
     font-weight: 600;
-    color: #32465A;
+    color: #2f6fb5;
 }
 
 /* =========================
    Contact
 ========================= */
 .contact {
-    background: linear-gradient(135deg, #32465A, #49677a);
+    background: linear-gradient(135deg, #2a64a8, #1f8f84);
     color: white;
 }
 
 .contact h2,
 .contact p {
     color: white;
+}
+
+.contact h2::after {
+    background: rgba(255, 255, 255, 0.7);
 }
 
 .contact-content {
@@ -286,15 +330,15 @@ nav .container {
 }
 
 .social-links i:hover {
-    color: #32465A;
+    color: #1e3a5f;
 }
 
 /* =========================
    Footer
 ========================= */
 footer {
-    background: #1f2a38;
-    color: #9ca3af;
+    background: #1e3a5f;
+    color: #b8c7d9;
     text-align: center;
     padding: 30px 20px;
     font-size: 0.9rem;
