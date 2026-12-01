@@ -156,15 +156,15 @@ nav .container {
     align-items: center;
     justify-content: center;
     text-align: center;
-    /* pastel "cells" (nucleus / cytoplasm / membrane) on a dotted canvas */
+    /* illustration on a dotted canvas, with a soft wash behind the title */
     background-color: #f3f8fc;
     background-image:
-        radial-gradient(circle at 12% 24%, #b9a6e6 0 24px, #efe9fb 25px 90px, #c9baf0 91px 95px, transparent 96px),
-        radial-gradient(circle at 88% 76%, #7fd3c6 0 32px, #e4f6f2 33px 120px, #9edfd4 121px 126px, transparent 127px),
-        radial-gradient(circle at 84% 20%, #f4a7a0 0 14px, #fdeceb 15px 50px, #f7c3bd 51px 54px, transparent 55px),
-        radial-gradient(circle at 16% 82%, #8fb9e8 0 18px, #e6f0fb 19px 64px, #b3d0f1 65px 68px, transparent 69px),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(243, 248, 252, 0.92) 0, rgba(243, 248, 252, 0.6) 60%, transparent 100%),
+        url("../img/hero-illustration.svg"),
         radial-gradient(#d3e2ef 1.2px, transparent 1.6px);
-    background-size: auto, auto, auto, auto, 24px 24px;
+    background-size: auto, min(1200px, 94%) auto, 24px 24px;
+    background-position: center, center 60%, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
     color: #1e3a5f;
     padding-top: 70px;
 }
